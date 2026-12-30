@@ -68,8 +68,9 @@ const ATELIER_DIVISIONS: AtelierDivisionItem[] = [
   {
     id: 'epart',
     icon: Cpu,
-    mediaType: 'image',
-    mediaSrc: './images/generated/electronics-studio.jpg',
+    mediaType: 'video',
+    mediaSrc: './video/electronics-focus.mp4',
+    poster: './images/generated/electronics-studio.jpg',
     processTag: { fa: 'مونتاژ برد SMD + حکاکی لیزری علائم + آزمون ۱۰۰٪ خط تولید', en: 'SMD PCB Assembly + Laser Etching + 100% EOL Test' },
     standardTag: 'IATF 16949 · 50k Cycles',
     platforms: { fa: 'ساینا S/G · کوئیک · پژو ۲۰۶ · شاهین · نیسان', en: 'Saina S/G · Quick · 206 · Shahin · Zamyad' },
