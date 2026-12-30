@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, Cpu, Eye, Lightbulb, Zap } from 'lucide-react';
 import {
   CATEGORIES,
@@ -50,7 +50,7 @@ const ATELIER_DIVISIONS: AtelierDivisionItem[] = [
     icon: Lightbulb,
     mediaType: 'video',
     mediaSrc: './video/headlamp-focus.mp4',
-    poster: './images/generated/hero-optics-studio.jpg',
+    poster: './images/generated/poster-headlamp.jpg',
     processTag: { fa: 'تزریق BMC + متالایزینگ آلومینیوم خلاء + لاک UV', en: 'BMC Injection + Vacuum Aluminum + UV Coat' },
     standardTag: 'IATF 16949 · ECE Photometric',
     platforms: { fa: 'دنا پلاس · ساینا · کوئیک · شاهین', en: 'Dena Plus · Saina · Quick · Shahin' },
@@ -60,7 +60,7 @@ const ATELIER_DIVISIONS: AtelierDivisionItem[] = [
     icon: Eye,
     mediaType: 'video',
     mediaSrc: './video/mirror-focus.mp4',
-    poster: './images/generated/hero-optics-studio.jpg',
+    poster: './images/generated/poster-mirror.jpg',
     processTag: { fa: 'لنز کروم تحت خلاء + پاشش رنگ خودرویی + تست شوک حرارتی', en: 'Vacuum Chrome Lens + Paint Line + Thermal Test' },
     standardTag: 'ISO/IEC 17025 · ECE R46',
     platforms: { fa: 'دنا پلاس · شاهین · پژو ۲۰۷ · رنو L90 · آگورا', en: 'Dena Plus · Shahin · 207 · L90 · Agoura Bus' },
@@ -70,7 +70,7 @@ const ATELIER_DIVISIONS: AtelierDivisionItem[] = [
     icon: Cpu,
     mediaType: 'video',
     mediaSrc: './video/electronics-focus.mp4',
-    poster: './images/generated/electronics-studio.jpg',
+    poster: './images/generated/poster-electronics.jpg',
     processTag: { fa: 'مونتاژ برد SMD + حکاکی لیزری علائم + آزمون ۱۰۰٪ خط تولید', en: 'SMD PCB Assembly + Laser Etching + 100% EOL Test' },
     standardTag: 'IATF 16949 · 50k Cycles',
     platforms: { fa: 'ساینا S/G · کوئیک · پژو ۲۰۶ · شاهین · نیسان', en: 'Saina S/G · Quick · 206 · Shahin · Zamyad' },
@@ -80,7 +80,7 @@ const ATELIER_DIVISIONS: AtelierDivisionItem[] = [
     icon: Zap,
     mediaType: 'video',
     mediaSrc: './video/tooling-focus.mp4',
-    poster: './images/generated/factory-precision.jpg',
+    poster: './images/generated/poster-tooling.jpg',
     processTag: { fa: 'پرسکاری دقیق فلزی + المنت بی‌متال نسوز + مونتاژ رباتیک', en: 'Precision Metal Stamping + Flame-Retardant Assembly' },
     standardTag: 'SAPCO & Sazeh Gostar OEM',
     platforms: { fa: 'پژو ۴۰۵ / ۲۰۶ / پارس · پراید · مزدا · کارا', en: 'Peugeot 405 / 206 / Pars · Pride · Mazda Pickup' },
@@ -91,7 +91,23 @@ export function AtelierTemplate(props: MainTemplateProps) {
   const { lang } = props;
   const [activeDivisionId, setActiveDivisionId] = useState<Exclude<CategoryId, 'all'>>('light');
   const [activeStageId, setActiveStageId] = useState(PROCESS_STAGES[0].id);
+  const divisionVideoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const ArrowIcon = lang === 'fa' ? ArrowUpLeft : ArrowUpRight;
+
+  useEffect(() => {
+    for (const item of ATELIER_DIVISIONS) {
+      const video = divisionVideoRefs.current[item.id];
+      if (!video) continue;
+      if (item.id === activeDivisionId) {
+        if (video.readyState >= 1) {
+          video.currentTime = 0;
+        }
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+  }, [activeDivisionId]);
 
   const activeDivision =
     ATELIER_DIVISIONS.find((d) => d.id === activeDivisionId) ?? ATELIER_DIVISIONS[0];
@@ -207,25 +223,26 @@ export function AtelierTemplate(props: MainTemplateProps) {
 
               <div className="division-preview" role="tabpanel" aria-live="polite">
                 <div className="division-preview__media">
-                  {activeDivision.mediaType === 'video' ? (
-                    <video
-                      key={activeDivision.id}
-                      className="division-preview__asset"
-                      src={activeDivision.mediaSrc}
-                      poster={activeDivision.poster}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                    />
-                  ) : (
-                    <img
-                      key={activeDivision.id}
-                      className="division-preview__asset"
-                      src={activeDivision.mediaSrc}
-                      alt={activeDivisionCat.label[lang]}
-                    />
-                  )}
+                  {ATELIER_DIVISIONS.map((item) => {
+                    const isActive = item.id === activeDivision.id;
+                    return (
+                      <video
+                        key={item.id}
+                        ref={(el) => {
+                          divisionVideoRefs.current[item.id] = el;
+                        }}
+                        className={`division-preview__asset${isActive ? ' is-active' : ''}`}
+                        src={item.mediaSrc}
+                        poster={item.poster}
+                        preload="auto"
+                        autoPlay={isActive}
+                        loop
+                        muted
+                        playsInline
+                        aria-hidden={!isActive}
+                      />
+                    );
+                  })}
                 </div>
 
                 <div className="division-preview__footer">
