@@ -1,0 +1,59 @@
+:root {
+  /* Typography — 100% locally bundled */
+  --font-fa: 'Vazirmatn Variable', 'Vazirmatn', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-display-en: 'Bricolage Grotesque', 'Public Sans', system-ui, sans-serif;
+  --font-body-en: 'Public Sans', system-ui, -apple-system, sans-serif;
+
+  /* Luminous Atelier — Daylight Porcelain + Electric Automotive Cobalt */
+  --ground: #f7f9fc;
+  --ground-pure: #ffffff;
+  --ground-soft: #eef3f9;
+  --ground-dark: #0b1220;
+  --ground-dark-card: #131e33;
+
+  --ink: #0b1220;
+  --ink-secondary: #334155;
+  --ink-muted: #5c6b7f;
+  --ink-on-dark: #f8fafc;
+  --ink-on-dark-muted: #94a3b8;
+
+  --accent: #1456f0;
+  --accent-hover: #0d42c4;
+  --accent-bright: #3b82f6;
+  --accent-secondary: #0ea5a4;
+  --accent-ink: #ffffff;
+  --accent-tint: #ebf2ff;
+  --accent-rule: rgba(20, 86, 240, 0.22);
+
+  --rule: rgba(11, 18, 32, 0.08);
+  --rule-strong: rgba(11, 18, 32, 0.16);
+  --rule-on-dark: rgba(248, 250, 252, 0.12);
+
+  /* Layout & Geometry */
+  --wrap: 1320px;
+  --gutter: clamp(1.125rem, 3.6vw, 3.25rem);
+  --section-space: clamp(4.5rem, 8vw, 7.25rem);
+  --radius-card: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(11, 18, 32, 0.04), 0 10px 28px -8px rgba(11, 18, 32, 0.07);
+  --shadow-float: 0 16px 40px -12px rgba(11, 18, 32, 0.13);
+
+  /* Motion — Impeccable exponential ease-out */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-control: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 150ms;
+  --t-base: 280ms;
+  --t-slow: 520ms;
+}
+
+html[lang='fa'] {
+  --font-body: var(--font-fa);
+  --font-display: var(--font-fa);
+}
+
+html[lang='en'] {
+  --font-body: var(--font-body-en);
+  --font-display: var(--font-display-en);
+}

@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local design-skill scratch & audit outputs
+.taste-skill/
+.agents/
+assets-audit/
+design-system/
+skills-lock.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
