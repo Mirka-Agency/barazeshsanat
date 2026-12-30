@@ -240,6 +240,7 @@ export function AtelierTemplate(props: MainTemplateProps) {
                       </span>
                     </div>
                     <h3 className="division-preview__title">{activeDivisionCat.label[lang]}</h3>
+                    <p className="division-preview__desc">{activeDivisionCat.description[lang]}</p>
                     <p className="division-preview__process">{activeDivision.processTag[lang]}</p>
                     <p className="division-preview__platforms">{activeDivision.platforms[lang]}</p>
                   </div>

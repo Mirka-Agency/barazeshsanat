@@ -1149,6 +1149,14 @@ html[dir='rtl'] .hero-anim-progress__bar {
   color: var(--ink);
 }
 
+.division-preview__desc {
+  display: none;
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
 .division-preview__process {
   margin: 0;
   font-size: 0.92rem;
@@ -3275,6 +3283,51 @@ html[lang='fa'] .kinetic-hero__title {
     position: static;
     order: -1;
   }
+  .division-spotlight {
+    gap: 1rem;
+  }
+  .division-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .division-rail__item {
+    align-items: center;
+    padding: 0.68rem 0.78rem;
+    gap: 0.6rem;
+    border-radius: 14px;
+    border-color: var(--rule);
+  }
+  .division-rail__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .division-rail__text {
+    gap: 0.12rem;
+    min-width: 0;
+  }
+  .division-rail__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+  }
+  .division-rail__title {
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+  .division-rail__count {
+    font-size: 0.72rem;
+  }
+  .division-rail__desc {
+    display: none;
+  }
+  .division-preview {
+    border-radius: 18px;
+  }
+  .division-preview__desc {
+    display: block;
+  }
   .pipeline-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3411,5 +3464,24 @@ html[lang='fa'] .kinetic-hero__title {
   }
   .footer-brand__desc {
     max-width: none;
+  }
+  .division-rail__item {
+    padding: 0.62rem 0.7rem;
+    gap: 0.55rem;
+  }
+  .division-rail__icon {
+    width: 32px;
+    height: 32px;
+  }
+  .division-rail__title {
+    font-size: 0.85rem;
+  }
+  .division-preview__footer {
+    padding: 1.15rem 1.2rem 1.25rem;
+    gap: 1rem;
+  }
+  .division-preview__footer .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
