@@ -544,8 +544,8 @@ html[lang='fa'] .sec-head__title {
   position: relative;
   padding-block: clamp(1.75rem, 3.8vw, 3.25rem) clamp(3.5rem, 6vw, 5.25rem);
   background:
-    radial-gradient(ellipse 68% 58% at 22% 18%, rgba(20, 86, 240, 0.085) 0%, transparent 70%),
-    radial-gradient(ellipse 52% 48% at 85% 26%, rgba(14, 165, 164, 0.075) 0%, transparent 72%),
+    radial-gradient(ellipse 68% 58% at 22% 18%, var(--hero-glow-a) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 48% at 85% 26%, var(--hero-glow-b) 0%, transparent 72%),
     var(--ground);
 }
 
@@ -619,7 +619,7 @@ html[lang='fa'] .atelier-hero__title {
   aspect-ratio: 16 / 9.2;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(155deg, #f3f7fe 0%, #ffffff 54%, #eef5f7 100%);
+  background: linear-gradient(155deg, var(--stage-grad-start) 0%, #ffffff 54%, var(--stage-grad-end) 100%);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -629,8 +629,8 @@ html[lang='fa'] .atelier-hero__title {
   pointer-events: none;
   background: radial-gradient(
     circle 260px at var(--mx, 50%) var(--my, 50%),
-    rgba(20, 86, 240, 0.11) 0%,
-    rgba(14, 165, 164, 0.04) 45%,
+    var(--stage-glow-a) 0%,
+    var(--stage-glow-b) 45%,
     transparent 75%
   );
   transition: opacity 260ms var(--ease-out);
@@ -1226,7 +1226,7 @@ html[dir='rtl'] .hero-anim-progress__bar {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: radial-gradient(circle at 50% 60%, #ffffff 0%, #eaf0f7 100%);
+  background: radial-gradient(circle at 50% 60%, #ffffff 0%, var(--plinth-grad-end) 100%);
 }
 
 .bento-card__media img {

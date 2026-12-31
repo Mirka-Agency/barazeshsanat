@@ -135,19 +135,19 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
           >
             <defs>
               <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#1456F0" stopOpacity="0.26" />
-                <stop offset="55%" stopColor="#0EA5A4" stopOpacity="0.11" />
-                <stop offset="100%" stopColor="#1456F0" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.26" />
+                <stop offset="55%" stopColor="var(--accent-secondary)" stopOpacity="0.11" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="chromeArc" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0B1220" />
-                <stop offset="50%" stopColor="#1456F0" />
-                <stop offset="100%" stopColor="#0B1220" />
+                <stop offset="0%" stopColor="var(--ink)" />
+                <stop offset="50%" stopColor="var(--accent)" />
+                <stop offset="100%" stopColor="var(--ink)" />
               </linearGradient>
               <radialGradient id="ledCore" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#1456F0" stopOpacity="0.95" />
-                <stop offset="45%" stopColor="#3B82F6" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#1456F0" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.95" />
+                <stop offset="45%" stopColor="var(--accent-bright)" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -197,13 +197,13 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
             />
 
             {/* Flowing Optical Rays (Animated Photon Pulses) */}
-            <g fill="none" stroke="#1456F0" strokeWidth="1.5" strokeOpacity="0.28">
+            <g fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeOpacity="0.28">
               <polyline points="208,190 182,110 622,110" />
               <polyline points="208,190 162,148 622,148" />
               <polyline points="208,190 162,232 622,232" />
               <polyline points="208,190 182,270 622,270" />
             </g>
-            <g fill="none" stroke="#1456F0" strokeWidth="2.4" strokeLinecap="round" className="anim-ray-flow">
+            <g fill="none" stroke="var(--accent)" strokeWidth="2.4" strokeLinecap="round" className="anim-ray-flow">
               <polyline points="208,190 182,110 622,110" />
               <polyline points="208,190 162,148 622,148" style={{ animationDelay: '-0.5s' }} />
               <polyline points="208,190 162,232 622,232" style={{ animationDelay: '-1.0s' }} />
@@ -214,21 +214,21 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
             <path
               d="M 332 72 Q 358 190 332 308"
               fill="none"
-              stroke="#0EA5A4"
+              stroke="var(--accent-secondary)"
               strokeWidth="3.5"
               strokeLinecap="round"
             />
             <path
               d="M 326 76 Q 350 190 326 304"
               fill="none"
-              stroke="rgba(14,165,164,0.28)"
+              stroke="var(--secondary-pulse)"
               strokeWidth="8"
               strokeLinecap="round"
             />
 
             {/* LED Core Emitter + Breathing Halo */}
             <circle cx="208" cy="190" r="30" fill="url(#ledCore)" className="anim-core-pulse" />
-            <circle cx="208" cy="190" r="8" fill="#1456F0" />
+            <circle cx="208" cy="190" r="8" fill="var(--accent)" />
             <circle cx="208" cy="190" r="3.5" fill="#FFFFFF" />
 
             {/* ECE Cut-Off Verification Plane + Moving Scanner */}
@@ -237,12 +237,12 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
               y1="78"
               x2="622"
               y2="302"
-              stroke="#0B1220"
+              stroke="var(--ink)"
               strokeOpacity="0.45"
               strokeWidth="1.5"
               strokeDasharray="4 4"
             />
-            <circle cx="622" cy="190" r="5" fill="#0EA5A4" className="anim-scan-dot" />
+            <circle cx="622" cy="190" r="5" fill="var(--accent-secondary)" className="anim-scan-dot" />
 
             {/* Clean Architectural Labels */}
             <g fontFamily="Public Sans, system-ui, sans-serif" fontSize="11.5" fontWeight="600" fill="#5C6B7F">
@@ -267,8 +267,8 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
           >
             <defs>
               <linearGradient id="fovGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#0EA5A4" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#1456F0" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="var(--accent-secondary)" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
               </linearGradient>
             </defs>
 
@@ -289,7 +289,7 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
             />
 
             {/* Expanding Optical FOV Arcs */}
-            <g fill="none" stroke="#0EA5A4" strokeWidth="1.5">
+            <g fill="none" stroke="var(--accent-secondary)" strokeWidth="1.5">
               <path d="M 355 112 A 145 145 0 0 1 355 268" className="anim-fov-arc" />
               <path
                 d="M 435 90 A 225 225 0 0 1 435 290"
@@ -333,21 +333,21 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
             <path
               d="M 253 108 Q 282 190 253 272"
               fill="none"
-              stroke="#1456F0"
+              stroke="var(--accent)"
               strokeWidth="3"
               strokeLinecap="round"
             />
 
             {/* Animated Reflection Sightlines */}
-            <g fill="none" stroke="#1456F0" strokeWidth="2.1" strokeLinecap="round" className="anim-ray-flow">
+            <g fill="none" stroke="var(--accent)" strokeWidth="2.1" strokeLinecap="round" className="anim-ray-flow">
               <polyline points="612,78 264,140 554,192" />
               <polyline points="618,190 268,190 554,192" style={{ animationDelay: '-0.7s' }} />
               <polyline points="612,302 264,240 554,192" style={{ animationDelay: '-1.4s' }} />
             </g>
 
             {/* Driver Observation Point */}
-            <circle cx="554" cy="192" r="16" fill="rgba(20,86,240,0.12)" className="anim-core-pulse" />
-            <circle cx="554" cy="192" r="6.5" fill="#0B1220" />
+            <circle cx="554" cy="192" r="16" fill="var(--accent-pulse)" className="anim-core-pulse" />
+            <circle cx="554" cy="192" r="6.5" fill="var(--ink)" />
             <circle cx="554" cy="192" r="2.5" fill="#FFFFFF" />
 
             <g fontFamily="Public Sans, system-ui, sans-serif" fontSize="11.5" fontWeight="600" fill="#5C6B7F">
@@ -387,11 +387,11 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
             </g>
 
             {/* Live Animated Signal Pulses Along Automotive Bus */}
-            <g fill="none" stroke="#1456F0" strokeWidth="2.8" strokeLinecap="round" className="anim-ray-flow">
+            <g fill="none" stroke="var(--accent)" strokeWidth="2.8" strokeLinecap="round" className="anim-ray-flow">
               <path d="M 110 190 L 245 190 L 285 130 L 420 130 L 460 190 L 575 190" />
               <path
                 d="M 110 190 L 245 190 L 285 250 L 420 250 L 460 190 L 575 190"
-                stroke="#0EA5A4"
+                stroke="var(--accent-secondary)"
                 style={{ animationDelay: '-0.9s' }}
               />
               <line x1="110" y1="190" x2="575" y2="190" style={{ animationDelay: '-1.5s' }} />
@@ -399,16 +399,16 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
 
             {/* Node 1: CNC & BMC Molding */}
             <g>
-              <rect x="64" y="154" width="92" height="72" rx="14" fill="#FFFFFF" stroke="#0B1220" strokeWidth="2" />
-              <circle cx="110" cy="184" r="6" fill="#1456F0" />
-              <text x="110" y="210" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="11" fontWeight="700" fill="#0B1220">
+              <rect x="64" y="154" width="92" height="72" rx="14" fill="#FFFFFF" stroke="var(--ink)" strokeWidth="2" />
+              <circle cx="110" cy="184" r="6" fill="var(--accent)" />
+              <text x="110" y="210" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="11" fontWeight="700" fill="var(--ink)">
                 CNC / BMC
               </text>
             </g>
 
             {/* Central SMD Controller Core */}
             <g>
-              <rect x="292" y="148" width="116" height="84" rx="16" fill="#0B1220" />
+              <rect x="292" y="148" width="116" height="84" rx="16" fill="var(--ground-dark)" />
               <rect
                 x="306"
                 y="162"
@@ -416,30 +416,30 @@ export function HeroOpticalAnimation({ lang, onJumpToDivision }: HeroOpticalAnim
                 height="56"
                 rx="10"
                 fill="none"
-                stroke="#3B82F6"
+                stroke="var(--accent-bright)"
                 strokeWidth="1.5"
                 className="anim-core-pulse"
               />
               <text x="350" y="187" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="11.5" fontWeight="700" fill="#FFFFFF">
                 SMD PCB
               </text>
-              <text x="350" y="205" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="10" fontWeight="600" fill="#38BDF8">
+              <text x="350" y="205" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="10" fontWeight="600" fill="var(--accent-bright)">
                 SWITCHGEAR
               </text>
             </g>
 
             {/* Top & Bottom Sub-Modules */}
             <g>
-              <circle cx="350" cy="130" r="6" fill="#1456F0" />
-              <circle cx="350" cy="250" r="6" fill="#0EA5A4" />
+              <circle cx="350" cy="130" r="6" fill="var(--accent)" />
+              <circle cx="350" cy="250" r="6" fill="var(--accent-secondary)" />
             </g>
 
             {/* Node 3: 100% EOL QC Verified */}
             <g>
-              <rect x="524" y="154" width="102" height="72" rx="14" fill="#FFFFFF" stroke="#0EA5A4" strokeWidth="2.2" />
-              <circle cx="575" cy="184" r="10" fill="rgba(14,165,164,0.16)" className="anim-core-pulse" />
-              <circle cx="575" cy="184" r="5" fill="#0EA5A4" />
-              <text x="575" y="210" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="11" fontWeight="700" fill="#0B1220">
+              <rect x="524" y="154" width="102" height="72" rx="14" fill="#FFFFFF" stroke="var(--accent-secondary)" strokeWidth="2.2" />
+              <circle cx="575" cy="184" r="10" fill="var(--secondary-pulse)" className="anim-core-pulse" />
+              <circle cx="575" cy="184" r="5" fill="var(--accent-secondary)" />
+              <text x="575" y="210" textAnchor="middle" fontFamily="Public Sans, system-ui, sans-serif" fontSize="11" fontWeight="700" fill="var(--ink)">
                 100% EOL
               </text>
             </g>

@@ -4,30 +4,40 @@
   --font-display-en: 'Bricolage Grotesque', 'Public Sans', system-ui, sans-serif;
   --font-body-en: 'Public Sans', system-ui, -apple-system, sans-serif;
 
-  /* Luminous Atelier — Daylight Porcelain + Electric Automotive Cobalt */
-  --ground: #f7f9fc;
+  /* Architectural Grass Cypress — Warm Editorial Mineral + Grassy Cypress Green */
+  --ground: #f8f8f3;
   --ground-pure: #ffffff;
-  --ground-soft: #eef3f9;
-  --ground-dark: #0b1220;
-  --ground-dark-card: #131e33;
+  --ground-soft: #eef0e8;
+  --ground-dark: #0e160d;
+  --ground-dark-card: #172415;
 
-  --ink: #0b1220;
-  --ink-secondary: #334155;
-  --ink-muted: #5c6b7f;
-  --ink-on-dark: #f8fafc;
-  --ink-on-dark-muted: #94a3b8;
+  --ink: #151c14;
+  --ink-secondary: #3b4938;
+  --ink-muted: #5f6d5b;
+  --ink-on-dark: #f4f8f2;
+  --ink-on-dark-muted: #a1b29c;
 
-  --accent: #1456f0;
-  --accent-hover: #0d42c4;
-  --accent-bright: #3b82f6;
-  --accent-secondary: #0ea5a4;
+  --accent: #2b6b25;
+  --accent-hover: #1e4f1a;
+  --accent-bright: #66c456;
+  --accent-secondary: #6a8a38;
   --accent-ink: #ffffff;
-  --accent-tint: #ebf2ff;
-  --accent-rule: rgba(20, 86, 240, 0.22);
+  --accent-tint: #ecf5e9;
+  --accent-rule: rgba(43, 107, 37, 0.24);
 
-  --rule: rgba(11, 18, 32, 0.08);
-  --rule-strong: rgba(11, 18, 32, 0.16);
-  --rule-on-dark: rgba(248, 250, 252, 0.12);
+  --hero-glow-a: rgba(43, 107, 37, 0.085);
+  --hero-glow-b: rgba(106, 138, 56, 0.065);
+  --stage-grad-start: #f4f7f1;
+  --stage-grad-end: #eff3ea;
+  --stage-glow-a: rgba(43, 107, 37, 0.12);
+  --stage-glow-b: rgba(106, 138, 56, 0.045);
+  --plinth-grad-end: #ebede4;
+  --accent-pulse: rgba(43, 107, 37, 0.14);
+  --secondary-pulse: rgba(106, 138, 56, 0.22);
+
+  --rule: rgba(21, 28, 20, 0.08);
+  --rule-strong: rgba(21, 28, 20, 0.16);
+  --rule-on-dark: rgba(244, 248, 242, 0.12);
 
   /* Layout & Geometry */
   --wrap: 1320px;
@@ -37,8 +47,8 @@
   --radius-sm: 12px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgba(11, 18, 32, 0.04), 0 10px 28px -8px rgba(11, 18, 32, 0.07);
-  --shadow-float: 0 16px 40px -12px rgba(11, 18, 32, 0.13);
+  --shadow-card: 0 1px 2px rgba(14, 22, 13, 0.04), 0 10px 28px -8px rgba(14, 22, 13, 0.07);
+  --shadow-float: 0 16px 40px -12px rgba(14, 22, 13, 0.13);
 
   /* Motion — Impeccable exponential ease-out */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
